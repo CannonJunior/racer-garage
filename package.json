@@ -1,0 +1,51 @@
+{
+  "name": "racer-garage",
+  "version": "0.1.0",
+  "description": "3D vehicle viewer and customization toolkit for the Racer project",
+  "type": "module",
+  "main": "dist/racer-garage.es.js",
+  "module": "dist/racer-garage.es.js",
+  "exports": {
+    ".": {
+      "import": "./dist/racer-garage.es.js",
+      "require": "./dist/racer-garage.umd.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite --port 8119",
+    "build": "vite build",
+    "preview": "vite preview --port 8119",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "lint": "eslint src --ext .js",
+    "generate-samples": "python3 scripts/generate-sample-stl.py",
+    "export-racer": "node scripts/convert-to-racer.js"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "vitest": "^2.0.0",
+    "eslint": "^9.0.0"
+  },
+  "keywords": [
+    "3d",
+    "viewer",
+    "stl",
+    "three.js",
+    "webgl",
+    "racing",
+    "vehicles",
+    "customization"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

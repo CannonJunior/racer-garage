@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Racer Garage - Vehicle Viewer</title>
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>Racer Garage</h1>
+      <p class="subtitle">Vehicle Customization Studio</p>
+    </header>
+
+    <main class="app-main">
+      <section class="viewer-section">
+        <racer-garage-viewer
+          id="main-viewer"
+          auto-rotate
+          camera-controls
+          animation="both"
+          background-color="#1a1a2e"
+          primary-color="#4cc9f0"
+          secondary-color="#7b2cbf">
+        </racer-garage-viewer>
+
+        <div class="viewer-controls">
+          <button id="btn-rotate" class="control-btn active" title="Toggle Auto-Rotate">
+            <span class="icon">&#8635;</span>
+          </button>
+          <button id="btn-reset" class="control-btn" title="Reset Camera">
+            <span class="icon">&#8634;</span>
+          </button>
+          <button id="btn-export" class="control-btn" title="Export for Racer">
+            <span class="icon">&#8681;</span>
+          </button>
+        </div>
+      </section>
+
+      <aside class="customization-section">
+        <h2>Customize</h2>
+
+        <div class="control-group">
+          <label>Model</label>
+          <select id="model-select">
+            <option value="models/samples/aircraft.stl">Aircraft</option>
+            <option value="models/samples/race_car.stl">Race Car</option>
+            <option value="models/samples/spaceship.stl">Spaceship</option>
+            <option value="models/samples/formula.stl">Formula Racer</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label>Primary Color</label>
+          <div class="color-swatches" data-target="primary">
+            <button class="swatch active" style="background: #4cc9f0" data-color="#4cc9f0"></button>
+            <button class="swatch" style="background: #ff006e" data-color="#ff006e"></button>
+            <button class="swatch" style="background: #06d6a0" data-color="#06d6a0"></button>
+            <button class="swatch" style="background: #ffd166" data-color="#ffd166"></button>
+            <button class="swatch" style="background: #ef476f" data-color="#ef476f"></button>
+            <button class="swatch" style="background: #118ab2" data-color="#118ab2"></button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Secondary Color</label>
+          <div class="color-swatches" data-target="secondary">
+            <button class="swatch" style="background: #ffffff" data-color="#ffffff"></button>
+            <button class="swatch active" style="background: #7b2cbf" data-color="#7b2cbf"></button>
+            <button class="swatch" style="background: #1a1a2e" data-color="#1a1a2e"></button>
+            <button class="swatch" style="background: #073b4c" data-color="#073b4c"></button>
+            <button class="swatch" style="background: #c0c0c0" data-color="#c0c0c0"></button>
+            <button class="swatch" style="background: #2d2d44" data-color="#2d2d44"></button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Animation</label>
+          <select id="animation-select">
+            <option value="both">Turntable + Hover</option>
+            <option value="turntable">Turntable Only</option>
+            <option value="hover">Hover Only</option>
+            <option value="none">None</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label>Rotation Speed</label>
+          <input type="range" id="rotation-speed" min="10" max="90" value="30">
+          <span id="speed-value">30</span>&deg;/s
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <div class="model-carousel" id="carousel">
+        <!-- Thumbnails populated by JS -->
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

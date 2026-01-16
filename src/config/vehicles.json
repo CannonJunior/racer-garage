@@ -1,0 +1,97 @@
+{
+  "vehicles": [
+    {
+      "id": "aircraft",
+      "name": "Alpha Fighter",
+      "class": "aircraft",
+      "model": "models/samples/aircraft.stl",
+      "thumbnail": null,
+      "description": "Low-poly aircraft with swept delta wings and twin engine pods.",
+      "stats": {
+        "speed": 85,
+        "acceleration": 70,
+        "handling": 75,
+        "durability": 60
+      },
+      "customization": {
+        "colorSlots": ["primary", "secondary", "accent"],
+        "parts": []
+      },
+      "unlocked": true
+    },
+    {
+      "id": "race_car",
+      "name": "Street Racer",
+      "class": "car",
+      "model": "models/samples/race_car.stl",
+      "thumbnail": null,
+      "description": "Sleek race car with front and rear spoilers.",
+      "stats": {
+        "speed": 75,
+        "acceleration": 80,
+        "handling": 85,
+        "durability": 70
+      },
+      "customization": {
+        "colorSlots": ["primary", "secondary"],
+        "parts": []
+      },
+      "unlocked": true
+    },
+    {
+      "id": "spaceship",
+      "name": "Void Runner",
+      "class": "ship",
+      "model": "models/samples/spaceship.stl",
+      "thumbnail": null,
+      "description": "Futuristic spaceship with side engine pods and vertical fins.",
+      "stats": {
+        "speed": 90,
+        "acceleration": 65,
+        "handling": 70,
+        "durability": 55
+      },
+      "customization": {
+        "colorSlots": ["primary", "secondary", "accent"],
+        "parts": []
+      },
+      "unlocked": true
+    },
+    {
+      "id": "formula",
+      "name": "Open Wheel GT",
+      "class": "car",
+      "model": "models/samples/formula.stl",
+      "thumbnail": null,
+      "description": "Open-wheel formula racer with aggressive aerodynamics.",
+      "stats": {
+        "speed": 95,
+        "acceleration": 75,
+        "handling": 90,
+        "durability": 45
+      },
+      "customization": {
+        "colorSlots": ["primary", "secondary"],
+        "parts": []
+      },
+      "unlocked": true
+    }
+  ],
+  "classes": {
+    "aircraft": {
+      "displayName": "Aircraft",
+      "icon": "plane",
+      "description": "Aerial vehicles with flight capabilities"
+    },
+    "car": {
+      "displayName": "Race Cars",
+      "icon": "car",
+      "description": "Ground vehicles optimized for racing"
+    },
+    "ship": {
+      "displayName": "Spaceships",
+      "icon": "rocket",
+      "description": "Vehicles designed for space racing"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "colors": {
+    "primary": {
+      "label": "Primary Color",
+      "description": "Main body color",
+      "presets": [
+        { "name": "Cyan", "hex": "#4cc9f0" },
+        { "name": "Hot Pink", "hex": "#ff006e" },
+        { "name": "Emerald", "hex": "#06d6a0" },
+        { "name": "Gold", "hex": "#ffd166" },
+        { "name": "Crimson", "hex": "#ef476f" },
+        { "name": "Ocean", "hex": "#118ab2" },
+        { "name": "White", "hex": "#ffffff" },
+        { "name": "Black", "hex": "#1a1a2e" },
+        { "name": "Silver", "hex": "#c0c0c0" },
+        { "name": "Orange", "hex": "#fb8500" },
+        { "name": "Purple", "hex": "#7b2cbf" },
+        { "name": "Lime", "hex": "#a3e635" }
+      ]
+    },
+    "secondary": {
+      "label": "Secondary Color",
+      "description": "Accent and detail color",
+      "presets": [
+        { "name": "White", "hex": "#ffffff" },
+        { "name": "Purple", "hex": "#7b2cbf" },
+        { "name": "Deep Blue", "hex": "#1a1a2e" },
+        { "name": "Teal", "hex": "#073b4c" },
+        { "name": "Silver", "hex": "#c0c0c0" },
+        { "name": "Gunmetal", "hex": "#2d2d44" },
+        { "name": "Black", "hex": "#000000" },
+        { "name": "Red", "hex": "#e63946" }
+      ]
+    },
+    "accent": {
+      "label": "Accent Color",
+      "description": "Highlights and trim",
+      "presets": [
+        { "name": "Neon Green", "hex": "#06d6a0" },
+        { "name": "Yellow", "hex": "#ffd166" },
+        { "name": "Cyan", "hex": "#4cc9f0" },
+        { "name": "White", "hex": "#ffffff" },
+        { "name": "Orange", "hex": "#fb8500" }
+      ]
+    }
+  },
+  "animations": {
+    "display": [
+      {
+        "id": "turntable",
+        "name": "Turntable",
+        "description": "Continuous rotation around Y-axis"
+      },
+      {
+        "id": "hover",
+        "name": "Hover",
+        "description": "Subtle up/down bobbing motion"
+      },
+      {
+        "id": "both",
+        "name": "Turntable + Hover",
+        "description": "Combined rotation and hover"
+      },
+      {
+        "id": "none",
+        "name": "Static",
+        "description": "No automatic animation"
+      }
+    ]
+  },
+  "lighting": {
+    "presets": [
+      {
+        "id": "studio",
+        "name": "Studio",
+        "description": "Clean, even lighting for showcase"
+      },
+      {
+        "id": "outdoor",
+        "name": "Outdoor",
+        "description": "Natural sunlight with sky fill"
+      },
+      {
+        "id": "dramatic",
+        "name": "Dramatic",
+        "description": "High contrast for impact"
+      },
+      {
+        "id": "night",
+        "name": "Night",
+        "description": "Dark with accent lighting"
+      }
+    ]
+  },
+  "background": {
+    "presets": [
+      { "name": "Deep Space", "hex": "#0d0d14" },
+      { "name": "Night Blue", "hex": "#1a1a2e" },
+      { "name": "Charcoal", "hex": "#252542" },
+      { "name": "Midnight", "hex": "#191970" },
+      { "name": "Dark Slate", "hex": "#2f4f4f" }
+    ]
+  }
+}

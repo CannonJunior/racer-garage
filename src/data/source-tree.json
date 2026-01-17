@@ -1,0 +1,417 @@
+{
+  "generated_at": "2026-01-16T23:53:16.043332",
+  "project_name": "racer-garage",
+  "root": "/home/junior/src/racer-garage",
+  "totals": {
+    "files": 38,
+    "directories": 15,
+    "lines": 9115,
+    "size": 446359
+  },
+  "tree": {
+    "name": "racer-garage",
+    "type": "directory",
+    "path": ".",
+    "children": [
+      {
+        "name": "assets",
+        "type": "directory",
+        "path": "assets",
+        "children": [
+          {
+            "name": "models",
+            "type": "directory",
+            "path": "assets/models",
+            "children": [
+              {
+                "name": "generated",
+                "type": "directory",
+                "path": "assets/models/generated",
+                "children": [
+                  {
+                    "name": "None.stl",
+                    "type": "file",
+                    "extension": ".stl",
+                    "size": 27084,
+                    "path": "assets/models/generated/None.stl"
+                  }
+                ]
+              },
+              {
+                "name": "samples",
+                "type": "directory",
+                "path": "assets/models/samples",
+                "children": [
+                  {
+                    "name": "aircraft.stl",
+                    "type": "file",
+                    "extension": ".stl",
+                    "size": 23429,
+                    "path": "assets/models/samples/aircraft.stl"
+                  },
+                  {
+                    "name": "aircraft_binary.stl",
+                    "type": "file",
+                    "extension": ".stl",
+                    "size": 5784,
+                    "path": "assets/models/samples/aircraft_binary.stl"
+                  },
+                  {
+                    "name": "formula.stl",
+                    "type": "file",
+                    "extension": ".stl",
+                    "size": 33044,
+                    "path": "assets/models/samples/formula.stl"
+                  },
+                  {
+                    "name": "formula_binary.stl",
+                    "type": "file",
+                    "extension": ".stl",
+                    "size": 8184,
+                    "path": "assets/models/samples/formula_binary.stl"
+                  },
+                  {
+                    "name": "race_car.stl",
+                    "type": "file",
+                    "extension": ".stl",
+                    "size": 29373,
+                    "path": "assets/models/samples/race_car.stl"
+                  },
+                  {
+                    "name": "race_car_binary.stl",
+                    "type": "file",
+                    "extension": ".stl",
+                    "size": 7284,
+                    "path": "assets/models/samples/race_car_binary.stl"
+                  },
+                  {
+                    "name": "spaceship.stl",
+                    "type": "file",
+                    "extension": ".stl",
+                    "size": 25873,
+                    "path": "assets/models/samples/spaceship.stl"
+                  },
+                  {
+                    "name": "spaceship_binary.stl",
+                    "type": "file",
+                    "extension": ".stl",
+                    "size": 6384,
+                    "path": "assets/models/samples/spaceship_binary.stl"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "docs",
+        "type": "directory",
+        "path": "docs",
+        "children": [
+          {
+            "name": "IMPLEMENTATION_PLAN.md",
+            "type": "file",
+            "extension": ".md",
+            "size": 18551,
+            "lines": 585,
+            "path": "docs/IMPLEMENTATION_PLAN.md"
+          }
+        ]
+      },
+      {
+        "name": "scripts",
+        "type": "directory",
+        "path": "scripts",
+        "children": [
+          {
+            "name": "generate-sample-stl.py",
+            "type": "file",
+            "extension": ".py",
+            "size": 9518,
+            "lines": 290,
+            "path": "scripts/generate-sample-stl.py"
+          },
+          {
+            "name": "generate-source-tree.py",
+            "type": "file",
+            "extension": ".py",
+            "size": 4344,
+            "lines": 158,
+            "path": "scripts/generate-source-tree.py"
+          },
+          {
+            "name": "start-services.sh",
+            "type": "file",
+            "extension": ".sh",
+            "size": 1643,
+            "lines": 70,
+            "path": "scripts/start-services.sh"
+          }
+        ]
+      },
+      {
+        "name": "services",
+        "type": "directory",
+        "path": "services",
+        "children": [
+          {
+            "name": "c3d_service.py",
+            "type": "file",
+            "extension": ".py",
+            "size": 19487,
+            "lines": 621,
+            "path": "services/c3d_service.py"
+          }
+        ]
+      },
+      {
+        "name": "src",
+        "type": "directory",
+        "path": "src",
+        "children": [
+          {
+            "name": "agent",
+            "type": "directory",
+            "path": "src/agent",
+            "children": [
+              {
+                "name": "skills",
+                "type": "directory",
+                "path": "src/agent/skills",
+                "children": [
+                  {
+                    "name": "index.js",
+                    "type": "file",
+                    "extension": ".js",
+                    "size": 8690,
+                    "lines": 335,
+                    "path": "src/agent/skills/index.js"
+                  }
+                ]
+              },
+              {
+                "name": "agent.js",
+                "type": "file",
+                "extension": ".js",
+                "size": 7522,
+                "lines": 310,
+                "path": "src/agent/agent.js"
+              }
+            ]
+          },
+          {
+            "name": "components",
+            "type": "directory",
+            "path": "src/components",
+            "children": [
+              {
+                "name": "chat-interface.js",
+                "type": "file",
+                "extension": ".js",
+                "size": 21815,
+                "lines": 783,
+                "path": "src/components/chat-interface.js"
+              },
+              {
+                "name": "history-panel.js",
+                "type": "file",
+                "extension": ".js",
+                "size": 11844,
+                "lines": 442,
+                "path": "src/components/history-panel.js"
+              },
+              {
+                "name": "model-viewer.js",
+                "type": "file",
+                "extension": ".js",
+                "size": 15830,
+                "lines": 568,
+                "path": "src/components/model-viewer.js"
+              },
+              {
+                "name": "queue-panel.js",
+                "type": "file",
+                "extension": ".js",
+                "size": 14949,
+                "lines": 530,
+                "path": "src/components/queue-panel.js"
+              },
+              {
+                "name": "settings-panel.js",
+                "type": "file",
+                "extension": ".js",
+                "size": 18126,
+                "lines": 655,
+                "path": "src/components/settings-panel.js"
+              }
+            ]
+          },
+          {
+            "name": "config",
+            "type": "directory",
+            "path": "src/config",
+            "children": [
+              {
+                "name": "customizations.json",
+                "type": "file",
+                "extension": ".json",
+                "size": 2956,
+                "lines": 104,
+                "path": "src/config/customizations.json"
+              },
+              {
+                "name": "vehicles.json",
+                "type": "file",
+                "extension": ".json",
+                "size": 2444,
+                "lines": 97,
+                "path": "src/config/vehicles.json"
+              }
+            ]
+          },
+          {
+            "name": "data",
+            "type": "directory",
+            "path": "src/data",
+            "children": [
+              {
+                "name": "source-tree.json",
+                "type": "file",
+                "extension": ".json",
+                "size": 11812,
+                "lines": 417,
+                "path": "src/data/source-tree.json"
+              }
+            ]
+          },
+          {
+            "name": "lib",
+            "type": "directory",
+            "path": "src/lib",
+            "children": [
+              {
+                "name": "c3d-client.js",
+                "type": "file",
+                "extension": ".js",
+                "size": 4278,
+                "lines": 162,
+                "path": "src/lib/c3d-client.js"
+              },
+              {
+                "name": "history-store.js",
+                "type": "file",
+                "extension": ".js",
+                "size": 6862,
+                "lines": 239,
+                "path": "src/lib/history-store.js"
+              },
+              {
+                "name": "mesh-converter.js",
+                "type": "file",
+                "extension": ".js",
+                "size": 6878,
+                "lines": 271,
+                "path": "src/lib/mesh-converter.js"
+              },
+              {
+                "name": "queue-store.js",
+                "type": "file",
+                "extension": ".js",
+                "size": 13193,
+                "lines": 485,
+                "path": "src/lib/queue-store.js"
+              },
+              {
+                "name": "stl-loader.js",
+                "type": "file",
+                "extension": ".js",
+                "size": 5587,
+                "lines": 211,
+                "path": "src/lib/stl-loader.js"
+              }
+            ]
+          },
+          {
+            "name": "styles",
+            "type": "directory",
+            "path": "src/styles",
+            "children": [
+              {
+                "name": "main.css",
+                "type": "file",
+                "extension": ".css",
+                "size": 11231,
+                "lines": 612,
+                "path": "src/styles/main.css"
+              }
+            ]
+          },
+          {
+            "name": "main.js",
+            "type": "file",
+            "extension": ".js",
+            "size": 12088,
+            "lines": 389,
+            "path": "src/main.js"
+          }
+        ]
+      },
+      {
+        "name": "CLAUDE.md",
+        "type": "file",
+        "extension": ".md",
+        "size": 11954,
+        "lines": 375,
+        "path": "CLAUDE.md"
+      },
+      {
+        "name": "futuristic_racing_car.stl",
+        "type": "file",
+        "extension": ".stl",
+        "size": 26284,
+        "path": "futuristic_racing_car.stl"
+      },
+      {
+        "name": "index.html",
+        "type": "file",
+        "extension": ".html",
+        "size": 6312,
+        "lines": 162,
+        "path": "index.html"
+      },
+      {
+        "name": "package.json",
+        "type": "file",
+        "extension": ".json",
+        "size": 1217,
+        "lines": 53,
+        "path": "package.json"
+      },
+      {
+        "name": "start.sh",
+        "type": "file",
+        "extension": ".sh",
+        "size": 3166,
+        "lines": 134,
+        "path": "start.sh"
+      },
+      {
+        "name": "stop.sh",
+        "type": "file",
+        "extension": ".sh",
+        "size": 792,
+        "lines": 27,
+        "path": "stop.sh"
+      },
+      {
+        "name": "vite.config.js",
+        "type": "file",
+        "extension": ".js",
+        "size": 547,
+        "lines": 30,
+        "path": "vite.config.js"
+      }
+    ]
+  }
+}

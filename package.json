@@ -16,6 +16,8 @@
   ],
   "scripts": {
     "dev": "vite --port 8119",
+    "dev:all": "bash scripts/start-services.sh",
+    "c3d": "source .venv/bin/activate && python3 services/c3d_service.py",
     "build": "vite build",
     "preview": "vite preview --port 8119",
     "test": "vitest",

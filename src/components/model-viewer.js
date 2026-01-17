@@ -434,6 +434,72 @@ export class RacerGarageViewer extends HTMLElement {
     this.settings.animation = 'none';
   }
 
+  /**
+   * Capture a thumbnail image of the current model view
+   * @param {number} width - Thumbnail width (default 256)
+   * @param {number} height - Thumbnail height (default 256)
+   * @returns {Promise<string>} - Base64 encoded PNG image data URL
+   */
+  async captureThumbnail(width = 256, height = 256) {
+    if (!this.model || !this.renderer || !this.scene || !this.camera) {
+      return null;
+    }
+
+    // Store original state
+    const originalSize = new THREE.Vector2();
+    this.renderer.getSize(originalSize);
+    const originalAspect = this.camera.aspect;
+    const originalAutoRotate = this.settings.autoRotate;
+    const originalAnimation = this.settings.animation;
+    const originalModelY = this.model.position.y;
+
+    try {
+      // Temporarily disable animations for clean capture
+      this.settings.autoRotate = false;
+      this.settings.animation = 'none';
+      this.model.position.y = 0;
+
+      // Set up for thumbnail render
+      this.camera.aspect = width / height;
+      this.camera.updateProjectionMatrix();
+      this.renderer.setSize(width, height);
+
+      // Render the scene
+      this.renderer.render(this.scene, this.camera);
+
+      // Capture as data URL
+      const dataUrl = this.renderer.domElement.toDataURL('image/png');
+
+      return dataUrl;
+
+    } finally {
+      // Restore original state
+      this.camera.aspect = originalAspect;
+      this.camera.updateProjectionMatrix();
+      this.renderer.setSize(originalSize.x, originalSize.y);
+      this.settings.autoRotate = originalAutoRotate;
+      this.settings.animation = originalAnimation;
+      this.model.position.y = originalModelY;
+
+      // Re-render at original size
+      this.renderer.render(this.scene, this.camera);
+    }
+  }
+
+  /**
+   * Capture thumbnail and return just the base64 data (without data URL prefix)
+   * @param {number} width - Thumbnail width
+   * @param {number} height - Thumbnail height
+   * @returns {Promise<string>} - Base64 encoded PNG data
+   */
+  async captureThumbnailData(width = 256, height = 256) {
+    const dataUrl = await this.captureThumbnail(width, height);
+    if (!dataUrl) return null;
+
+    // Remove the data:image/png;base64, prefix
+    return dataUrl.replace(/^data:image\/png;base64,/, '');
+  }
+
   async exportMesh() {
     if (!this.geometryData) {
       console.warn('No model loaded to export');

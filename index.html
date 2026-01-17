@@ -3,17 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Racer Garage - Vehicle Viewer</title>
+  <title>Racer Garage - AI Vehicle Studio</title>
   <link rel="stylesheet" href="/src/styles/main.css">
 </head>
 <body>
   <div id="app">
     <header class="app-header">
-      <h1>Racer Garage</h1>
-      <p class="subtitle">Vehicle Customization Studio</p>
+      <div class="header-left">
+        <h1>Racer Garage</h1>
+        <p class="subtitle">AI-Powered Vehicle Studio</p>
+      </div>
+      <div class="header-right">
+        <div class="service-status" id="service-status">
+          <span class="status-dot offline"></span>
+          <span class="status-label">C3D Service</span>
+        </div>
+        <button class="settings-btn" id="settings-btn" title="Settings">
+          <span class="icon">&#9881;</span>
+        </button>
+      </div>
     </header>
 
-    <main class="app-main">
+    <main class="app-main three-column">
+      <!-- Left: Chat Interface -->
+      <aside class="chat-section">
+        <chat-interface id="chat"></chat-interface>
+        <queue-panel id="queue-panel"></queue-panel>
+      </aside>
+
+      <!-- Center: 3D Viewer -->
       <section class="viewer-section">
         <racer-garage-viewer
           id="main-viewer"
@@ -36,59 +54,95 @@
             <span class="icon">&#8681;</span>
           </button>
         </div>
+
+        <div class="model-info" id="model-info">
+          <span class="model-name">Aircraft</span>
+        </div>
       </section>
 
+      <!-- Right: Customization Panel -->
       <aside class="customization-section">
-        <h2>Customize</h2>
-
-        <div class="control-group">
-          <label>Model</label>
-          <select id="model-select">
-            <option value="models/samples/aircraft.stl">Aircraft</option>
-            <option value="models/samples/race_car.stl">Race Car</option>
-            <option value="models/samples/spaceship.stl">Spaceship</option>
-            <option value="models/samples/formula.stl">Formula Racer</option>
-          </select>
+        <div class="panel-tabs">
+          <button class="tab active" data-tab="customize">Customize</button>
+          <button class="tab" data-tab="library">Library</button>
+          <button class="tab" data-tab="history">History</button>
         </div>
 
-        <div class="control-group">
-          <label>Primary Color</label>
-          <div class="color-swatches" data-target="primary">
-            <button class="swatch active" style="background: #4cc9f0" data-color="#4cc9f0"></button>
-            <button class="swatch" style="background: #ff006e" data-color="#ff006e"></button>
-            <button class="swatch" style="background: #06d6a0" data-color="#06d6a0"></button>
-            <button class="swatch" style="background: #ffd166" data-color="#ffd166"></button>
-            <button class="swatch" style="background: #ef476f" data-color="#ef476f"></button>
-            <button class="swatch" style="background: #118ab2" data-color="#118ab2"></button>
+        <div class="tab-content active" id="tab-customize">
+          <div class="control-group">
+            <label>Model</label>
+            <select id="model-select">
+              <optgroup label="Sample Models">
+                <option value="models/samples/aircraft.stl">Aircraft</option>
+                <option value="models/samples/race_car.stl">Race Car</option>
+                <option value="models/samples/spaceship.stl">Spaceship</option>
+                <option value="models/samples/formula.stl">Formula Racer</option>
+              </optgroup>
+              <optgroup label="Generated Models" id="generated-models-group">
+                <!-- Populated by JS -->
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Primary Color</label>
+            <div class="color-swatches" data-target="primary">
+              <button class="swatch active" style="background: #4cc9f0" data-color="#4cc9f0"></button>
+              <button class="swatch" style="background: #ff006e" data-color="#ff006e"></button>
+              <button class="swatch" style="background: #06d6a0" data-color="#06d6a0"></button>
+              <button class="swatch" style="background: #ffd166" data-color="#ffd166"></button>
+              <button class="swatch" style="background: #ef476f" data-color="#ef476f"></button>
+              <button class="swatch" style="background: #118ab2" data-color="#118ab2"></button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Secondary Color</label>
+            <div class="color-swatches" data-target="secondary">
+              <button class="swatch" style="background: #ffffff" data-color="#ffffff"></button>
+              <button class="swatch active" style="background: #7b2cbf" data-color="#7b2cbf"></button>
+              <button class="swatch" style="background: #1a1a2e" data-color="#1a1a2e"></button>
+              <button class="swatch" style="background: #073b4c" data-color="#073b4c"></button>
+              <button class="swatch" style="background: #c0c0c0" data-color="#c0c0c0"></button>
+              <button class="swatch" style="background: #2d2d44" data-color="#2d2d44"></button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Animation</label>
+            <select id="animation-select">
+              <option value="both">Turntable + Hover</option>
+              <option value="turntable">Turntable Only</option>
+              <option value="hover">Hover Only</option>
+              <option value="none">None</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Rotation Speed</label>
+            <input type="range" id="rotation-speed" min="10" max="90" value="30">
+            <span id="speed-value">30</span>&deg;/s
           </div>
         </div>
 
-        <div class="control-group">
-          <label>Secondary Color</label>
-          <div class="color-swatches" data-target="secondary">
-            <button class="swatch" style="background: #ffffff" data-color="#ffffff"></button>
-            <button class="swatch active" style="background: #7b2cbf" data-color="#7b2cbf"></button>
-            <button class="swatch" style="background: #1a1a2e" data-color="#1a1a2e"></button>
-            <button class="swatch" style="background: #073b4c" data-color="#073b4c"></button>
-            <button class="swatch" style="background: #c0c0c0" data-color="#c0c0c0"></button>
-            <button class="swatch" style="background: #2d2d44" data-color="#2d2d44"></button>
+        <div class="tab-content" id="tab-library">
+          <div class="library-section">
+            <h3>Parts Library</h3>
+            <div class="parts-list" id="parts-list">
+              <p class="empty-state">No parts generated yet. Use the chat to create parts!</p>
+            </div>
+          </div>
+
+          <div class="library-section">
+            <h3>Generated Models</h3>
+            <div class="models-list" id="models-list">
+              <p class="empty-state">No models generated yet.</p>
+            </div>
           </div>
         </div>
 
-        <div class="control-group">
-          <label>Animation</label>
-          <select id="animation-select">
-            <option value="both">Turntable + Hover</option>
-            <option value="turntable">Turntable Only</option>
-            <option value="hover">Hover Only</option>
-            <option value="none">None</option>
-          </select>
-        </div>
-
-        <div class="control-group">
-          <label>Rotation Speed</label>
-          <input type="range" id="rotation-speed" min="10" max="90" value="30">
-          <span id="speed-value">30</span>&deg;/s
+        <div class="tab-content" id="tab-history">
+          <history-panel id="history-panel"></history-panel>
         </div>
       </aside>
     </main>
@@ -99,6 +153,9 @@
       </div>
     </footer>
   </div>
+
+  <!-- Settings Panel (Modal) -->
+  <settings-panel id="settings-panel"></settings-panel>
 
   <script type="module" src="/src/main.js"></script>
 </body>

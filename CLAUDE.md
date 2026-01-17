@@ -252,9 +252,124 @@ npm run dev
 # Then open http://localhost:8119
 ```
 
+## AI Agent & Skills System
+
+This project includes an AI-powered agent for generating 3D models using the C3Dv0 model via Ollama.
+
+### Architecture
+
+The agent uses a skills-based architecture following Anthropic's patterns:
+
+```
+User Input → Agent → Skill Selection → Skill Execution → Result
+                ↓
+            Ollama (qwen2.5:7b for reasoning)
+                ↓
+            C3Dv0 (for CADQuery code generation)
+                ↓
+            CADQuery (Python execution)
+                ↓
+            STL Export
+```
+
+### Available Skills
+
+| Skill | Description |
+|-------|-------------|
+| `generate-model` | Create complete 3D vehicle from text description |
+| `generate-part` | Create individual parts (wings, wheels, spoilers, etc.) |
+| `list-parts` | Show available parts in library |
+| `list-models` | Show generated models |
+| `combine-parts` | Assemble parts into new models |
+| `execute-code` | Run custom CADQuery code |
+| `load-model` | Load model into 3D viewer |
+
+### C3D Service
+
+The C3D service (`services/c3d_service.py`) provides:
+- REST API on port 8120
+- Ollama integration for C3Dv0 model
+- CADQuery code execution sandbox
+- STL file generation and management
+
+### Starting Services
+
+```bash
+# Start all services (recommended)
+npm run dev:all
+
+# Or start individually:
+# Terminal 1: C3D service
+source .venv/bin/activate
+python3 services/c3d_service.py
+
+# Terminal 2: Web UI
+npm run dev
+```
+
+### Chat Commands
+
+Users can interact via natural language or direct commands:
+
+- `/create [description]` - Generate a vehicle
+- `/part [type] [description]` - Create a part
+- `/parts` - List available parts
+- `/models` - List generated models
+- `/help` - Show available commands
+
+### Skills Development
+
+To add new skills, create them in `src/agent/skills/index.js`:
+
+```javascript
+export const myNewSkill = {
+  name: 'my-skill',
+  description: 'What this skill does',
+  parameters: {
+    param1: { type: 'string', required: true, description: '...' }
+  },
+  examples: ['Example usage'],
+  async execute({ param1 }, context) {
+    // Implementation
+    return { success: true, message: 'Done', data: {} };
+  }
+};
+
+// Add to registry
+skillsRegistry['my-skill'] = myNewSkill;
+```
+
+## Service Ports
+
+| Service | Port | Description |
+|---------|------|-------------|
+| Racer (main game) | 8118 | Flutter WebGL game |
+| Racer Garage (UI) | 8119 | This project's web UI |
+| C3D Service | 8120 | AI model generation API |
+| Ollama | 11434 | LLM inference server |
+
+## Dependencies
+
+### Python (in .venv)
+- cadquery - CAD geometry library
+- flask - HTTP server
+- requests - HTTP client for Ollama
+
+### Node.js
+- three - 3D rendering
+- vite - Build tool
+
+### External
+- Ollama with models:
+  - `joshuaokolo/C3Dv0:latest` - CADQuery code generation
+  - `qwen2.5:7b` - Agent reasoning
+
 ## Notes
 
 - This project intentionally avoids heavy frameworks to maximize portability
 - All components use Shadow DOM for style encapsulation
 - Models should be optimized before adding (use tools like MeshLab or Blender)
 - Prefer ASCII STL for debugging, binary STL for production (smaller file size)
+- The C3D service requires the Python venv to be activated
+- Generated models are saved to `assets/models/generated/`
+- Parts are saved to `assets/models/parts/`
